@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌸 a story for Mari</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: #fcf6f0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 600px;
+      width: 100%;
+    }
+
+    .page {
+      display: none;
+      background: #fffffffb;
+      border-radius: 40px;
+      padding: 3rem 2.5rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08), 0 8px 20px rgba(200, 150, 130, 0.1);
+      border: 1px solid #f4e3db;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .page.beginning {
+      background: #fcf3ee;
+      border: 1px solid #f0d5c8;
+    }
+
+    .page.final {
+      background: #fdf3ef;
+      border: 2px solid #f0d5c8;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .page::before {
+      content: "🌸🌸🌸";
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      font-size: 5rem;
+      opacity: 0.04;
+      transform: rotate(15deg);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .page-title {
+      font-size: 1.8rem;
+      font-weight: 400;
+      color: #4d342b;
+      margin-bottom: 0.3rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .page-title .icon {
+      font-size: 2rem;
+    }
+
+    .page-sub {
+      font-size: 0.95rem;
+      color: #b28878;
+      letter-spacing: 1px;
+      font-weight: 300;
+      margin-bottom: 2rem;
+    }
+
+    .page-content {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #2e241f;
+      font-weight: 350;
+    }
+
+    .page-content p {
+      margin-bottom: 1.2rem;
+    }
+
+    .btn-nav {
+      display: inline-block;
+      margin-top: 1.5rem;
+      padding: 0.8rem 2.5rem;
+      background: #f9ede7;
+      color: #7f5a4a;
+      border: 1px solid #eedad2;
+      border-radius: 40px;
+      font-size: 1rem;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 500;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: none;
+    }
+
+    .btn-nav:hover {
+      background: #f5e3db;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(190, 150, 130, 0.2);
+    }
+
+    .btn-back {
+      padding: 0.5rem 1.5rem;
+      background: transparent;
+      color: #b28878;
+      border: 1px solid #eedad2;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 400;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-back:hover {
+      background: #f5e3db;
+    }
+
+    .footer-ornament {
+      margin-top: 2rem;
+      font-size: 1.2rem;
+      color: #dcc2b8;
+      letter-spacing: 6px;
+    }
+
+    .nav-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 0.5rem;
+    }
+
+    .chapter-tag {
+      display: inline-block;
+      background: #f9ede7;
+      padding: 0.2rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      color: #7f5a4a;
+      letter-spacing: 1px;
+      margin-top: 1rem;
+    }
+
+    .divider {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      color: #dbb8ab;
+      font-size: 1.3rem;
+      margin: 1.5rem 0;
+      letter-spacing: 6px;
+    }
+
+    .list-items {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 1.2rem 0 0.8rem;
+      font-size: 1.1rem;
+      text-align: left;
+      padding-left: 1rem;
+    }
+
+    .list-items div {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .verse {
+      margin: 1rem 0 0.5rem;
+      font-weight: 300;
+      color: #5f4337;
+      letter-spacing: 0.3px;
+      font-size: 1.1rem;
+      line-height: 2;
+    }
+
+    .big-icon {
+      font-size: 2.5rem;
+      opacity: 0.3;
+      margin-top: 1rem;
+    }
+
+    .big-hi {
+      margin: 1.2rem 0 0.2rem;
+      font-size: 1.5rem;
+      letter-spacing: 6px;
+      color: #b28878;
+    }
+
+    .big-hi span {
+      font-size: 2rem;
+      font-weight: 300;
+    }
+
+    .heart-big {
+      font-size: 2.5rem;
+      color: #b57a64;
+      margin: 1.8rem 0 0.5rem;
+    }
+
+    .final-message {
+      font-weight: 400;
+      letter-spacing: 1px;
+      color: #7f5a4a;
+      font-size: 1.2rem;
+    }
+
+    .progress {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 1.8rem;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #eedad2;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .dot:hover {
+      background: #d5b8ab;
+      transform: scale(1.1);
+    }
+
+    .dot.active {
+      background: #b28878;
+      transform: scale(1.3);
+    }
+
+    .page-counter {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #d5b8ab;
+      letter-spacing: 2px;
+      margin-top: 1.5rem;
+    }
+
+    @media (max-width: 500px) {
+      .page {
+        padding: 2rem 1.5rem;
+      }
+      .page-title {
+        font-size: 1.5rem;
+      }
+      .page-content {
+        font-size: 1rem;
+      }
+      .container {
+        padding: 0 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Progress dots -->
+    <div class="progress" id="progress">
+      <span class="dot active" onclick="goToPage(0)"></span>
+      <span class="dot" onclick="goToPage(1)"></span>
+      <span class="dot" onclick="goToPage(2)"></span>
+      <span class="dot" onclick="goToPage(3)"></span>
+      <span class="dot" onclick="goToPage(4)"></span>
+      <span class="dot" onclick="goToPage(5)"></span>
+      <span class="dot" onclick="goToPage(6)"></span>
+    </div>
+
+    <!-- PAGE 1 — The Beginning -->
+    <div class="page beginning active" data-index="0">
+      <div class="page-title">
+        <span class="icon">📖</span>
+        <span>The Beginning</span>
+      </div>
+      <div class="page-sub">— every story starts with a single page</div>
+      <div class="page-content">
+        <p>I never imagined that one conversation could become someone I would look forward to talking to every day.</p>
+        <p>This isn't a confession.<br>
+        It's simply the first chapter of a story I hope we keep writing together.</p>
+        <div>
+          <span class="chapter-tag">✦ chapter one</span>
+        </div>
+      </div>
+      <button class="btn-nav" onclick="goToPage(1)">Continue →</button>
+      <div class="footer-ornament">✦ ✦ ✦</div>
+      <div class="page-counter">1 / 7</div>
+    </div>
+
+    <!-- PAGE 2 — How it started -->
+    <div class="page" data-index="1">
+      <div class="page-title">
+        <span class="icon">💌</span>
+        <span>how it started</span>
+      </div>
+      <div class="page-sub">— one message, then another</div>
+      <div class="page-content">
+        <p>I still remember how everything began.</p>
+        <p>Little by little...<br>
+        one message became two,<br>
+        two became countless conversations,<br>
+        and before I noticed...<br>
+        talking to you became one of my favorite parts of the day.</p>
+      </div>
+      <div class="divider">✦ ✦ ✦</div>
+      <div class="nav-buttons">
+        <button class="btn-back" onclick="goToPage(0)">← Back</button>
+        <button class="btn-nav" onclick="goToPage(2)">Continue →</button>
+      </div>
+      <div class="footer-ornament">✦ ✦ ✦</div>
+      <div class="page-counter">2 / 7</div>
+    </div>
+
+    <!-- PAGE 3 — Invisible smiles -->
+    <div class="page" data-index="2">
+      <div class="page-title">
+        <span class="icon">🌸</span>
+        <span>invisible smiles</span>
+      </div>
+      <div class="page-sub">— things you don't even notice</div>
+      <div class="page-content">
+        <p>There are little things about you that make me smile without you even realizing it.</p>
+        <div class="list-items">
+          <div>❤️ Your kindness.</div>
+          <div>🌙 The way you talk.</div>
+          <div>📖 The moments we share.</div>
+          <div>🌸 The peace I feel whenever we talk.</div>
+        </div>
+      </div>
+      <div class="nav-buttons">
+        <button class="btn-back" onclick="goToPage(1)">← Back</button>
+        <button class="btn-nav" onclick="goToPage(3)">Continue →</button>
+      </div>
+      <div class="footer-ornament">✦ ✦ ✦</div>
+      <div class="page-counter">3 / 7</div>
+    </div>
+
+    <!-- PAGE 4 — No rush -->
+    <div class="page" data-index="3">
+      <div class="page-title">
+        <span class="icon">🤍</span>
+        <span>no rush</span>
+      </div>
+      <div class="page-sub">— one page at a time</div>
+      <div class="page-content">
+        <p>I don't want to rush anything.<br>
+        I don't want to skip chapters.</p>
+        <p>I just want to enjoy every page we write together.</p>
+        <div class="verse">
+          One conversation.<br>
+          One laugh.<br>
+          One memory at a time.
+        </div>
+      </div>
+      <div class="nav-buttons">
+        <button class="btn-back" onclick="goToPage(2)">← Back</button>
+        <button class="btn-nav" onclick="goToPage(4)">Continue →</button>
+      </div>
+      <div class="footer-ornament">✦ ✦ ✦</div>
+      <div class="page-counter">4 / 7</div>
+    </div>
+
+    <!-- PAGE 5 — Falling slowly -->
+    <div class="page" data-index="4">
+      <div class="page-title">
+        <span class="icon">🌸</span>
+        <span>falling slowly</span>
+      </div>
+      <div class="page-sub">— five centimeters per second</div>
+      <div class="page-content">
+        <p>They say cherry blossoms fall at five centimeters per second.</p>
+        <p>Some stories slowly drift apart...<br>
+        But I hope ours grows a little closer with every conversation we share.</p>
+        <div class="big-icon">🌸</div>
+      </div>
+      <div class="nav-buttons">
+        <button class="btn-back" onclick="goToPage(3)">← Back</button>
+        <button class="btn-nav" onclick="goToPage(5)">Continue →</button>
+      </div>
+      <div class="footer-ornament">✦ ✦ ✦</div>
+      <div class="page-counter">5 / 7</div>
+    </div>
+
+    <!-- PAGE 6 — Someday -->
+    <div class="page" data-index="5">
+      <div class="page-title">
+        <span class="icon">✨</span>
+        <span>someday</span>
+      </div>
+      <div class="page-sub">— a wish for the future</div>
+      <div class="page-content">
+        <p>I hope one day<br>
+        we'll laugh about these moments,<br>
+        read these words together,<br>
+        and remember that every beautiful story<br>
+        started with something simple.</p>
+        <div class="big-hi">
+          Just...<br>
+          <span>"Hi."</span>
+        </div>
+      </div>
+      <div class="nav-buttons">
+        <button class="btn-back" onclick="goToPage(4)">← Back</button>
+        <button class="btn-nav" onclick="goToPage(6)">Continue →</button>
+      </div>
+      <div class="footer-ornament">✦ ✦ ✦</div>
+      <div class="page-counter">6 / 7</div>
+    </div>
+
+    <!-- PAGE 7 — To Be Continued... -->
+    <div class="page final" data-index="6">
+      <div class="page-title">
+        <span class="icon">📖</span>
+        <span>to be continued...</span>
+      </div>
+      <div class="page-sub">— the best is yet to come</div>
+      <div class="page-content">
+        <p style="font-size: 1.3rem; font-weight: 400;">To Be Continued...</p>
+        <p>I don't know where this story will take us.<br>
+        But if you're willing...<br>
+        I'd love to keep writing the next chapter with you.</p>
+        <div class="heart-big">❤️</div>
+        <p class="final-message">Thank you for being part of my story, Mari. ❤️</p>
+        <div style="margin-top: 1.5rem; font-size: 0.9rem; color: #b28878; border-top: 1px solid #eedad2; padding-top: 1rem;">
+          🌸 always, with love
+        </div>
+      </div>
+      <div class="nav-buttons">
+        <button class="btn-back" onclick="goToPage(5)">← Back</button>
+        <button class="btn-nav" onclick="goToPage(0)" style="background: #f0d5c8;">Start over ↺</button>
+      </div>
+      <div class="footer-ornament">✦ ✦ ✦</div>
+      <div class="page-counter">7 / 7</div>
+    </div>
+  </div>
+
+  <script>
+    function goToPage(index) {
+      const pages = document.querySelectorAll('.page');
+      const dots = document.querySelectorAll('.dot');
+      
+      pages.forEach((page, i) => {
+        page.classList.toggle('active', i === index);
+      });
+      
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === index);
+      });
+      
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.addEventListener('keydown', function(e) {
+      const activePage = document.querySelector('.page.active');
+      if (!activePage) return;
+      
+      const currentIndex = parseInt(activePage.dataset.index);
+      
+      if (e.key === 'ArrowRight') {
+        if (currentIndex < 6) {
+          goToPage(currentIndex + 1);
+          e.preventDefault();
+        }
+      } else if (e.key === 'ArrowLeft') {
+        if (currentIndex > 0) {
+          goToPage(currentIndex - 1);
+          e.preventDefault();
+        }
+      }
+    });
+  </script>
+</body>
+</html>
